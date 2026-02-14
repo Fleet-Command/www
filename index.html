@@ -1,0 +1,2075 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <meta name="description" content="FleetAdmiral — Command your AI engineering fleet. Governed autonomy for GitHub issues, PRs, and safe merges. Your code stays in your harbor." />
+  <title>FleetAdmiral — Command Your AI Engineering Fleet</title>
+
+  <style>
+    :root{
+      --max: 1280px;
+
+      /* Ornate luxury naval palette */
+      --midnight:#0a0f1a;
+      --deep-navy:#0d1421;
+      --ocean-depth:#12192b;
+      --text-pearl:#f8fafc;
+      --text-silver:#d1dce8;
+      --text-muted:#8fa3ba;
+
+      --gold-bright:#f4d688;
+      --gold:#d4a547;
+      --gold-dark:#a67c2f;
+      --gold-rich:#c29642;
+
+      --cyan-glow:#52c8e8;
+      --emerald:#3dd68c;
+      --amber:#e39f3d;
+
+      /* Ornate patterns */
+      --compass-pattern: url("data:image/svg+xml,%3Csvg width='120' height='120' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' stroke='%23d4a547' stroke-width='0.5' opacity='0.15'%3E%3Ccircle cx='60' cy='60' r='45'/%3E%3Ccircle cx='60' cy='60' r='35'/%3E%3Ccircle cx='60' cy='60' r='25'/%3E%3Cpath d='M60 15 L60 105 M15 60 L105 60'/%3E%3Cpath d='M30 30 L90 90 M90 30 L30 90'/%3E%3Cpolygon points='60,20 62,30 60,38 58,30' fill='%23d4a547'/%3E%3Cpolygon points='60,100 62,90 60,82 58,90' fill='%23d4a547' opacity='0.6'/%3E%3Cpolygon points='100,60 90,62 82,60 90,58' fill='%23d4a547' opacity='0.6'/%3E%3Cpolygon points='20,60 30,62 38,60 30,58' fill='%23d4a547' opacity='0.6'/%3E%3C/g%3E%3C/svg%3E");
+
+      --rope-border: url("data:image/svg+xml,%3Csvg width='40' height='40' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M0 20 Q10 15 20 20 T40 20' fill='none' stroke='%23d4a547' stroke-width='2' opacity='0.3'/%3E%3Cpath d='M0 22 Q10 27 20 22 T40 22' fill='none' stroke='%23d4a547' stroke-width='2' opacity='0.2'/%3E%3C/svg%3E");
+
+      --stars-field: url("data:image/svg+xml,%3Csvg width='400' height='400' xmlns='http://www.w3.org/2000/svg'%3E%3Ccircle cx='50' cy='50' r='1' fill='%23fff' opacity='0.4'/%3E%3Ccircle cx='150' cy='80' r='0.8' fill='%2352c8e8' opacity='0.5'/%3E%3Ccircle cx='280' cy='120' r='1.2' fill='%23fff' opacity='0.3'/%3E%3Ccircle cx='320' cy='200' r='0.6' fill='%23d4a547' opacity='0.4'/%3E%3Ccircle cx='100' cy='250' r='1' fill='%23fff' opacity='0.35'/%3E%3Ccircle cx='220' cy='300' r='0.9' fill='%2352c8e8' opacity='0.4'/%3E%3Ccircle cx='370' cy='350' r='0.7' fill='%23fff' opacity='0.4'/%3E%3Ccircle cx='60' cy='180' r='1.1' fill='%23d4a547' opacity='0.3'/%3E%3C/svg%3E");
+
+      --grain: url("data:image/svg+xml,%3Csvg viewBox='0 0 400 400' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='3.2' numOctaves='5' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.4'/%3E%3C/svg%3E");
+
+      --font-display: 'Palatino Linotype', 'Hoefler Text', Garamond, 'Times New Roman', serif;
+      --font-body: 'Optima', 'Segoe UI', Candara, 'Noto Sans', sans-serif;
+      --font-mono: 'Menlo', 'Monaco', 'Courier New', monospace;
+    }
+
+    body.theme-void{
+      --midnight:#000000;
+      --deep-navy:#010104;
+      --ocean-depth:#020208;
+      --text-pearl:#eef2f7;
+      --text-silver:#b8c5d6;
+      --text-muted:#6a7a8f;
+
+      --gold-bright:#fde5a0;
+      --gold:#e0b86e;
+      --gold-dark:#b8904a;
+      --gold-rich:#d4a856;
+    }
+
+    /* Twinkling stars animation for void theme */
+    body.theme-void::after{
+      background:radial-gradient(ellipse at center, transparent 20%, rgba(0,0,0,.8) 100%);
+    }
+
+    @keyframes twinkle{
+      0%, 100%{opacity:.3; transform:scale(1)}
+      50%{opacity:1; transform:scale(1.4)}
+    }
+
+    @keyframes twinkleSlow{
+      0%, 100%{opacity:.2; transform:scale(.8)}
+      50%{opacity:.9; transform:scale(1.3)}
+    }
+
+    @keyframes twinkleFast{
+      0%, 100%{opacity:.4; transform:scale(1.1)}
+      50%{opacity:1; transform:scale(1.5)}
+    }
+
+    body.theme-void{
+      background:
+        var(--stars-field),
+        radial-gradient(2px 2px at 12% 15%, rgba(255,255,255,.8), transparent),
+        radial-gradient(1px 1px at 25% 22%, rgba(82,200,232,.9), transparent),
+        radial-gradient(2px 2px at 38% 8%, rgba(255,255,255,.7), transparent),
+        radial-gradient(1px 1px at 52% 18%, rgba(212,165,71,.8), transparent),
+        radial-gradient(2px 2px at 67% 12%, rgba(255,255,255,.9), transparent),
+        radial-gradient(1px 1px at 78% 25%, rgba(82,200,232,.7), transparent),
+        radial-gradient(2px 2px at 88% 5%, rgba(255,255,255,.8), transparent),
+        radial-gradient(1px 1px at 15% 45%, rgba(212,165,71,.9), transparent),
+        radial-gradient(2px 2px at 28% 52%, rgba(255,255,255,.7), transparent),
+        radial-gradient(1px 1px at 42% 38%, rgba(82,200,232,.8), transparent),
+        radial-gradient(2px 2px at 55% 48%, rgba(255,255,255,.9), transparent),
+        radial-gradient(1px 1px at 68% 42%, rgba(212,165,71,.7), transparent),
+        radial-gradient(2px 2px at 82% 55%, rgba(255,255,255,.8), transparent),
+        radial-gradient(1px 1px at 92% 38%, rgba(82,200,232,.9), transparent),
+        radial-gradient(2px 2px at 8% 75%, rgba(255,255,255,.9), transparent),
+        radial-gradient(1px 1px at 22% 82%, rgba(212,165,71,.8), transparent),
+        radial-gradient(2px 2px at 35% 68%, rgba(255,255,255,.7), transparent),
+        radial-gradient(1px 1px at 48% 78%, rgba(82,200,232,.9), transparent),
+        radial-gradient(2px 2px at 62% 72%, rgba(255,255,255,.8), transparent),
+        radial-gradient(1px 1px at 75% 85%, rgba(212,165,71,.9), transparent),
+        radial-gradient(2px 2px at 85% 65%, rgba(255,255,255,.7), transparent),
+        radial-gradient(1px 1px at 95% 78%, rgba(82,200,232,.8), transparent),
+        radial-gradient(1800px 1200px at 50% -10%, rgba(212,165,71,.05), transparent 60%),
+        radial-gradient(1400px 1000px at 0% 40%, rgba(82,200,232,.03), transparent 65%),
+        radial-gradient(1200px 900px at 100% 60%, rgba(212,165,71,.02), transparent 70%),
+        linear-gradient(180deg, #000000, #010104 50%, #020208);
+      animation:twinkleField 4s ease-in-out infinite;
+    }
+
+    @keyframes twinkleField{
+      0%, 100%{opacity:1}
+      50%{opacity:.85}
+    }
+
+    /* Darker nav bar for void theme */
+    body.theme-void .nav{
+      background:
+        linear-gradient(to bottom, rgba(0,0,0,.98), rgba(1,1,4,.95));
+    }
+
+    *{box-sizing:border-box; margin:0; padding:0}
+    ::selection{background:var(--gold-bright); color:var(--midnight)}
+
+    html{scroll-behavior:smooth; font-size:16px}
+    html,body{min-height:100%}
+
+    body{
+      font-family:var(--font-body);
+      color:var(--text-pearl);
+      background:
+        var(--stars-field),
+        radial-gradient(1800px 1200px at 50% -10%, rgba(212,165,71,.12), transparent 60%),
+        radial-gradient(1400px 1000px at 0% 40%, rgba(82,200,232,.08), transparent 65%),
+        radial-gradient(1200px 900px at 100% 60%, rgba(212,165,71,.06), transparent 70%),
+        linear-gradient(180deg, var(--midnight), var(--deep-navy) 50%, var(--ocean-depth));
+      background-attachment:fixed;
+      overflow-x:hidden;
+      line-height:1.65;
+      position:relative;
+    }
+
+    /* Ornate grain + shimmer overlay */
+    body::before{
+      content:"";
+      position:fixed;
+      inset:0;
+      background:var(--grain);
+      opacity:.045;
+      pointer-events:none;
+      z-index:999;
+      mix-blend-mode:overlay;
+    }
+
+    /* Subtle vignette */
+    body::after{
+      content:"";
+      position:fixed;
+      inset:0;
+      background:radial-gradient(ellipse at center, transparent 20%, rgba(0,0,0,.4) 100%);
+      pointer-events:none;
+      z-index:1;
+    }
+
+    a{color:inherit; text-decoration:none; transition:all .3s cubic-bezier(.4,0,.2,1)}
+    a:hover{opacity:.85}
+
+    .wrap{
+      max-width:var(--max);
+      margin:0 auto;
+      padding:0 40px;
+      position:relative;
+      z-index:2;
+    }
+
+    /* Ornate decorative corner */
+    .corner-ornament{
+      position:absolute;
+      width:80px;
+      height:80px;
+      pointer-events:none;
+      opacity:.25;
+    }
+
+    .corner-ornament::before,
+    .corner-ornament::after{
+      content:"";
+      position:absolute;
+      background:linear-gradient(135deg, var(--gold-bright), var(--gold-dark));
+    }
+
+    .corner-ornament::before{
+      top:0;
+      left:0;
+      width:40px;
+      height:2px;
+      box-shadow:0 0 12px var(--gold);
+    }
+
+    .corner-ornament::after{
+      top:0;
+      left:0;
+      width:2px;
+      height:40px;
+      box-shadow:0 0 12px var(--gold);
+    }
+
+    .corner-ornament.tr{transform:rotate(90deg)}
+    .corner-ornament.bl{transform:rotate(-90deg)}
+    .corner-ornament.br{transform:rotate(180deg)}
+
+    /* NAV with ornate border */
+    .nav{
+      position:fixed;
+      top:0;
+      left:0;
+      right:0;
+      z-index:100;
+      backdrop-filter:blur(32px) saturate(180%) brightness(1.1);
+      background:
+        linear-gradient(to bottom, rgba(10,15,26,.95), rgba(10,15,26,.85));
+      border-bottom:2px solid transparent;
+      border-image:linear-gradient(90deg,
+        transparent,
+        var(--gold-dark) 20%,
+        var(--gold-bright) 50%,
+        var(--gold-dark) 80%,
+        transparent
+      ) 1;
+      box-shadow:
+        0 1px 0 rgba(244,214,136,.2),
+        0 8px 32px rgba(0,0,0,.6),
+        inset 0 1px 0 rgba(255,255,255,.05);
+    }
+
+    .nav::after{
+      content:"";
+      position:absolute;
+      bottom:-2px;
+      left:0;
+      right:0;
+      height:2px;
+      background:var(--rope-border);
+      background-size:40px 40px;
+      opacity:.6;
+      z-index:1;
+    }
+
+    .nav-inner{
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      padding:20px 0;
+      gap:32px;
+      position:relative;
+      z-index:2;
+    }
+
+    .brand{
+      display:flex;
+      align-items:center;
+      gap:16px;
+      font-weight:800;
+      font-size:18px;
+      letter-spacing:1px;
+      text-transform:uppercase;
+      transition:transform .3s ease;
+      position:relative;
+      z-index:10;
+    }
+
+    .brand:hover{transform:translateX(3px)}
+
+    .logo{
+      width:256px;
+      height:256px;
+      object-fit:contain;
+      filter:
+        drop-shadow(0 0 24px rgba(212,165,71,.6))
+        drop-shadow(0 4px 16px rgba(0,0,0,.8));
+      transition:all .3s ease-out;
+      animation:logoShine 8s ease-in-out infinite;
+      margin:-40px 0 -120px 0;
+      position:relative;
+      z-index:20;
+    }
+
+    /* Scrolled state - logo shrinks smoothly via CSS transition */
+    body.scrolled .logo{
+      width:72px;
+      height:72px;
+      margin:-6px 0;
+    }
+
+    @keyframes logoShine{
+      0%, 100%{filter:drop-shadow(0 0 24px rgba(212,165,71,.6)) drop-shadow(0 4px 16px rgba(0,0,0,.8))}
+      50%{filter:drop-shadow(0 0 40px rgba(244,214,136,.8)) drop-shadow(0 6px 20px rgba(0,0,0,.9))}
+    }
+
+    .brand:hover .logo{
+      transform:scale(1.08) rotate(2deg);
+      filter:drop-shadow(0 0 40px rgba(244,214,136,.9)) drop-shadow(0 6px 24px rgba(0,0,0,.9));
+    }
+
+    .navlinks{
+      display:flex;
+      align-items:center;
+      gap:4px;
+      font-weight:700;
+      font-size:14px;
+      letter-spacing:.8px;
+      text-transform:uppercase;
+      color:var(--text-silver);
+    }
+
+    .navlinks a{
+      padding:12px 18px;
+      border-radius:8px;
+      position:relative;
+      transition:all .25s ease;
+    }
+
+    .navlinks a::before{
+      content:"";
+      position:absolute;
+      inset:0;
+      border-radius:8px;
+      background:linear-gradient(135deg, rgba(244,214,136,.1), rgba(212,165,71,.05));
+      opacity:0;
+      transition:opacity .25s ease;
+    }
+
+    .navlinks a:hover{
+      color:var(--text-pearl);
+      opacity:1;
+    }
+
+    .navlinks a:hover::before{opacity:1}
+
+    .nav-right{
+      display:flex;
+      gap:16px;
+      align-items:center;
+    }
+
+    .theme-toggle{
+      display:flex;
+      align-items:center;
+      gap:12px;
+      padding:10px 18px;
+      border-radius:999px;
+      border:1px solid rgba(212,165,71,.25);
+      background:
+        linear-gradient(135deg, rgba(244,214,136,.08), rgba(212,165,71,.04));
+      cursor:pointer;
+      user-select:none;
+      transition:all .3s ease;
+      box-shadow:
+        inset 0 1px 0 rgba(255,255,255,.1),
+        0 2px 12px rgba(0,0,0,.3);
+    }
+
+    .theme-toggle:hover{
+      background:linear-gradient(135deg, rgba(244,214,136,.12), rgba(212,165,71,.06));
+      border-color:rgba(244,214,136,.4);
+      box-shadow:
+        inset 0 1px 0 rgba(255,255,255,.15),
+        0 4px 16px rgba(0,0,0,.4),
+        0 0 24px rgba(212,165,71,.2);
+    }
+
+    .theme-dot{
+      width:12px;
+      height:12px;
+      border-radius:50%;
+      background:radial-gradient(circle at 30% 30%, var(--cyan-glow), #2a95b8);
+      box-shadow:
+        0 0 12px rgba(82,200,232,.6),
+        inset -1px -1px 2px rgba(0,0,0,.3),
+        inset 1px 1px 2px rgba(255,255,255,.4);
+      transition:all .4s ease;
+    }
+
+    .theme-toggle small{
+      color:var(--text-silver);
+      font-weight:800;
+      font-size:12px;
+      letter-spacing:1px;
+      text-transform:uppercase;
+    }
+
+    /* Ornate button */
+    .btn{
+      border:none;
+      border-radius:10px;
+      padding:14px 28px;
+      font-weight:800;
+      font-size:14px;
+      letter-spacing:1.2px;
+      text-transform:uppercase;
+      cursor:pointer;
+      color:var(--text-pearl);
+      background:rgba(255,255,255,.04);
+      border:1px solid rgba(212,165,71,.2);
+      box-shadow:
+        inset 0 1px 0 rgba(255,255,255,.08),
+        0 4px 16px rgba(0,0,0,.3);
+      transition:all .3s cubic-bezier(.4,0,.2,1);
+      display:inline-flex;
+      align-items:center;
+      gap:10px;
+      user-select:none;
+      white-space:nowrap;
+      position:relative;
+      overflow:hidden;
+    }
+
+    .btn::before{
+      content:"";
+      position:absolute;
+      inset:0;
+      background:linear-gradient(135deg, rgba(255,255,255,.1), transparent);
+      opacity:0;
+      transition:opacity .3s ease;
+    }
+
+    .btn::after{
+      content:"";
+      position:absolute;
+      top:50%;
+      left:50%;
+      width:0;
+      height:0;
+      border-radius:50%;
+      background:radial-gradient(circle, rgba(255,255,255,.3), transparent 70%);
+      transform:translate(-50%, -50%);
+      transition:width .5s ease, height .5s ease;
+    }
+
+    .btn:hover{
+      background:rgba(255,255,255,.08);
+      transform:translateY(-2px);
+      box-shadow:
+        inset 0 1px 0 rgba(255,255,255,.12),
+        0 8px 24px rgba(0,0,0,.4),
+        0 0 32px rgba(212,165,71,.15);
+      border-color:rgba(244,214,136,.35);
+    }
+
+    .btn:hover::before{opacity:1}
+    .btn:hover::after{width:300px; height:300px}
+
+    .btn:active{transform:translateY(0)}
+
+    .btn.primary{
+      background:
+        linear-gradient(180deg, rgba(255,255,255,.15) 0%, transparent 50%),
+        linear-gradient(135deg, var(--gold-bright), var(--gold) 50%, var(--gold-dark));
+      color:#1a1102;
+      border:1px solid var(--gold-bright);
+      box-shadow:
+        inset 0 1px 0 rgba(255,255,255,.4),
+        inset 0 -1px 0 rgba(0,0,0,.2),
+        0 0 32px rgba(244,214,136,.4),
+        0 4px 16px rgba(0,0,0,.4);
+      font-weight:900;
+      text-shadow:0 1px 2px rgba(255,255,255,.3);
+    }
+
+    .btn.primary:hover{
+      background:
+        linear-gradient(180deg, rgba(255,255,255,.2) 0%, transparent 50%),
+        linear-gradient(135deg, #f9e3a8, var(--gold-bright) 50%, var(--gold));
+      box-shadow:
+        inset 0 1px 0 rgba(255,255,255,.5),
+        inset 0 -1px 0 rgba(0,0,0,.25),
+        0 0 48px rgba(244,214,136,.6),
+        0 8px 32px rgba(0,0,0,.5);
+      transform:translateY(-3px);
+    }
+
+    /* HERO with ornate frame */
+    .hero{
+      padding:180px 0 120px;
+      position:relative;
+      overflow:hidden;
+    }
+
+    .hero-bg{
+      position:absolute;
+      inset:0;
+      background:
+        var(--compass-pattern),
+        radial-gradient(1400px 1000px at 50% 20%, rgba(212,165,71,.18), transparent 55%),
+        radial-gradient(1200px 900px at 30% 40%, rgba(82,200,232,.12), transparent 60%);
+      background-position:center, center, center;
+      opacity:.8;
+      animation:compassRotate 120s linear infinite;
+    }
+
+    @keyframes compassRotate{
+      from{background-position:center, center, center}
+      to{background-position:center 360px, center, center}
+    }
+
+    .hero-grid{
+      position:absolute;
+      inset:0;
+      background-size:96px 96px;
+      background-image:
+        linear-gradient(to right, rgba(212,165,71,.08) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(212,165,71,.08) 1px, transparent 1px);
+      mask-image:radial-gradient(1200px 900px at 50% 30%, black 30%, transparent 75%);
+      opacity:.4;
+    }
+
+    /* Ornate spotlight beams */
+    .hero::before{
+      content:"";
+      position:absolute;
+      top:-40%;
+      left:50%;
+      width:120%;
+      height:120%;
+      background:
+        conic-gradient(from 0deg at 50% 0%,
+          transparent 0deg,
+          rgba(244,214,136,.08) 20deg,
+          transparent 40deg,
+          transparent 80deg,
+          rgba(82,200,232,.06) 100deg,
+          transparent 120deg,
+          transparent 240deg,
+          rgba(244,214,136,.08) 260deg,
+          transparent 280deg
+        );
+      transform:translateX(-50%);
+      animation:beamRotate 40s linear infinite;
+      pointer-events:none;
+    }
+
+    @keyframes beamRotate{
+      from{transform:translateX(-50%) rotate(0deg)}
+      to{transform:translateX(-50%) rotate(360deg)}
+    }
+
+    .hero-inner{
+      position:relative;
+      z-index:1;
+      max-width:980px;
+      margin:0 auto;
+      text-align:center;
+    }
+
+    /* Ornate badge */
+    .kicker{
+      display:inline-flex;
+      align-items:center;
+      gap:12px;
+      padding:12px 24px;
+      border-radius:999px;
+      background:
+        linear-gradient(180deg, rgba(255,255,255,.1) 0%, transparent 50%),
+        linear-gradient(135deg, rgba(61,214,140,.15), rgba(61,214,140,.08));
+      border:1px solid rgba(61,214,140,.35);
+      margin-bottom:36px;
+      backdrop-filter:blur(16px);
+      box-shadow:
+        inset 0 1px 0 rgba(255,255,255,.2),
+        0 4px 24px rgba(61,214,140,.2),
+        0 0 48px rgba(61,214,140,.15);
+      animation:badgePulse 4s ease-in-out infinite;
+    }
+
+    @keyframes badgePulse{
+      0%, 100%{box-shadow:inset 0 1px 0 rgba(255,255,255,.2), 0 4px 24px rgba(61,214,140,.2), 0 0 48px rgba(61,214,140,.15)}
+      50%{box-shadow:inset 0 1px 0 rgba(255,255,255,.25), 0 6px 32px rgba(61,214,140,.3), 0 0 64px rgba(61,214,140,.25)}
+    }
+
+    .kicker-dot{
+      width:10px;
+      height:10px;
+      border-radius:50%;
+      background:radial-gradient(circle at 30% 30%, #5fffb0, var(--emerald));
+      box-shadow:
+        0 0 24px rgba(61,214,140,.8),
+        inset -1px -1px 2px rgba(0,0,0,.3),
+        inset 1px 1px 2px rgba(255,255,255,.6);
+      animation:pulse 3s ease-in-out infinite;
+    }
+
+    @keyframes pulse{
+      0%, 100%{opacity:1; transform:scale(1)}
+      50%{opacity:.75; transform:scale(.88)}
+    }
+
+    .kicker span{
+      color:var(--text-pearl);
+      font-weight:900;
+      font-size:13px;
+      letter-spacing:1.5px;
+      text-transform:uppercase;
+      text-shadow:0 2px 8px rgba(0,0,0,.4);
+    }
+
+    /* Ornate heading */
+    h1{
+      font-family:var(--font-display);
+      font-size:clamp(48px, 6vw, 84px);
+      line-height:1.05;
+      letter-spacing:-1.8px;
+      margin:0 0 32px;
+      font-weight:700;
+      background:
+        linear-gradient(180deg,
+          var(--gold-bright) 0%,
+          var(--gold) 40%,
+          var(--gold-dark) 100%
+        );
+      -webkit-background-clip:text;
+      -webkit-text-fill-color:transparent;
+      background-clip:text;
+      filter:drop-shadow(0 4px 12px rgba(212,165,71,.3));
+      position:relative;
+    }
+
+    .lead{
+      color:var(--text-silver);
+      font-size:20px;
+      line-height:1.7;
+      max-width:60ch;
+      margin:0 auto 44px;
+      font-weight:400;
+      text-shadow:0 2px 8px rgba(0,0,0,.6);
+    }
+
+    .hero-ctas{
+      display:flex;
+      gap:16px;
+      justify-content:center;
+      flex-wrap:wrap;
+      margin-bottom:32px;
+    }
+
+    .hero-note{
+      color:var(--text-muted);
+      font-size:13px;
+      font-weight:700;
+      letter-spacing:1px;
+      font-family:var(--font-mono);
+      text-transform:uppercase;
+      text-shadow:0 2px 6px rgba(0,0,0,.5);
+    }
+
+    /* SECTION COMMON */
+    section{
+      padding:120px 0;
+      position:relative;
+    }
+
+    /* Ornate section divider */
+    section::before{
+      content:"";
+      position:absolute;
+      top:0;
+      left:50%;
+      transform:translateX(-50%);
+      width:200px;
+      height:2px;
+      background:linear-gradient(90deg,
+        transparent,
+        var(--gold-dark),
+        var(--gold-bright),
+        var(--gold-dark),
+        transparent
+      );
+      box-shadow:0 0 16px rgba(212,165,71,.4);
+    }
+
+    section::after{
+      content:"";
+      position:absolute;
+      top:-8px;
+      left:50%;
+      transform:translateX(-50%);
+      width:16px;
+      height:16px;
+      background:
+        radial-gradient(circle at 30% 30%, var(--gold-bright), var(--gold-dark));
+      border:2px solid var(--midnight);
+      border-radius:50%;
+      box-shadow:
+        0 0 24px rgba(244,214,136,.6),
+        inset -1px -1px 3px rgba(0,0,0,.4),
+        inset 1px 1px 3px rgba(255,255,255,.5);
+    }
+
+    .section-head{
+      margin-bottom:72px;
+      text-align:center;
+      position:relative;
+    }
+
+    h2{
+      font-family:var(--font-display);
+      font-size:clamp(36px, 4.5vw, 56px);
+      line-height:1.12;
+      letter-spacing:-1px;
+      margin:0 0 20px;
+      font-weight:700;
+      background:linear-gradient(180deg, var(--gold-bright), var(--gold));
+      -webkit-background-clip:text;
+      -webkit-text-fill-color:transparent;
+      background-clip:text;
+      filter:drop-shadow(0 3px 8px rgba(212,165,71,.2));
+    }
+
+    .sub{
+      color:var(--text-silver);
+      font-size:18px;
+      line-height:1.65;
+      max-width:64ch;
+      margin:0 auto;
+      font-weight:400;
+    }
+
+    /* HOW IT WORKS - ornate timeline */
+    .timeline{
+      position:relative;
+      max-width:860px;
+      margin:0 auto;
+      padding-left:100px;
+    }
+
+    .timeline::before{
+      content:"";
+      position:absolute;
+      left:32px;
+      top:30px;
+      bottom:30px;
+      width:4px;
+      background:
+        linear-gradient(180deg,
+          var(--gold-bright),
+          var(--gold) 30%,
+          var(--gold-dark) 70%,
+          rgba(212,165,71,.2)
+        );
+      border-radius:2px;
+      box-shadow:
+        0 0 24px rgba(244,214,136,.4),
+        inset 0 1px 0 rgba(255,255,255,.3);
+    }
+
+    .tl-step{
+      position:relative;
+      padding:0 0 64px 0;
+    }
+
+    .tl-step:last-child{padding-bottom:0}
+
+    /* Ornate numbered badge */
+    .tl-num{
+      position:absolute;
+      left:-100px;
+      top:0;
+      width:64px;
+      height:64px;
+      display:grid;
+      place-items:center;
+      border-radius:50%;
+      background:
+        linear-gradient(180deg, rgba(255,255,255,.2) 0%, transparent 50%),
+        radial-gradient(circle at 30% 30%, var(--gold-bright), var(--gold) 40%, var(--gold-dark));
+      border:3px solid var(--gold-bright);
+      box-shadow:
+        0 0 32px rgba(244,214,136,.6),
+        0 8px 24px rgba(0,0,0,.5),
+        inset 0 2px 4px rgba(255,255,255,.4),
+        inset 0 -2px 4px rgba(0,0,0,.3);
+      font-weight:900;
+      font-size:24px;
+      color:#1a1102;
+      counter-increment:step;
+      text-shadow:0 1px 2px rgba(255,255,255,.4);
+      transition:all .4s ease;
+    }
+
+    .tl-num::after{content:counter(step)}
+
+    .tl-step:hover .tl-num{
+      transform:scale(1.12) rotate(5deg);
+      box-shadow:
+        0 0 48px rgba(244,214,136,.8),
+        0 12px 32px rgba(0,0,0,.6),
+        inset 0 2px 4px rgba(255,255,255,.5),
+        inset 0 -2px 4px rgba(0,0,0,.4);
+    }
+
+    .timeline{counter-reset:step}
+
+    .tl-step h3{
+      font-size:22px;
+      font-weight:800;
+      margin:0 0 12px;
+      letter-spacing:-0.3px;
+      color:var(--text-pearl);
+    }
+
+    .tl-step p{
+      color:var(--text-silver);
+      line-height:1.75;
+      font-size:16px;
+    }
+
+    /* CAPABILITIES - ornate cards */
+    .grid4{
+      display:grid;
+      grid-template-columns:repeat(2, 1fr);
+      gap:24px;
+      margin-bottom:32px;
+    }
+
+    .card{
+      border-radius:16px;
+      border:2px solid transparent;
+      background:
+        linear-gradient(var(--deep-navy), var(--deep-navy)) padding-box,
+        linear-gradient(135deg, rgba(244,214,136,.25), rgba(82,200,232,.15)) border-box;
+      padding:40px;
+      position:relative;
+      overflow:hidden;
+      box-shadow:
+        inset 0 1px 0 rgba(255,255,255,.1),
+        0 8px 32px rgba(0,0,0,.5);
+      transition:all .4s cubic-bezier(.4,0,.2,1);
+    }
+
+    .card::before{
+      content:"";
+      position:absolute;
+      inset:-100%;
+      background:
+        radial-gradient(circle at 30% 30%, rgba(244,214,136,.15), transparent 50%),
+        radial-gradient(circle at 70% 70%, rgba(82,200,232,.12), transparent 50%);
+      opacity:0;
+      transition:opacity .4s ease, transform .4s ease;
+    }
+
+    .card:hover{
+      transform:translateY(-6px);
+      box-shadow:
+        inset 0 1px 0 rgba(255,255,255,.15),
+        0 16px 48px rgba(0,0,0,.7),
+        0 0 64px rgba(212,165,71,.2);
+    }
+
+    .card:hover::before{
+      opacity:1;
+      transform:translate(20%, 20%);
+    }
+
+    .card > *{position:relative; z-index:1}
+
+    .card-label{
+      display:inline-flex;
+      align-items:center;
+      gap:8px;
+      padding:8px 16px;
+      border-radius:999px;
+      background:
+        linear-gradient(135deg, rgba(244,214,136,.12), rgba(212,165,71,.06));
+      border:1px solid rgba(212,165,71,.3);
+      color:var(--gold-bright);
+      font-weight:900;
+      font-size:11px;
+      letter-spacing:1.2px;
+      text-transform:uppercase;
+      margin-bottom:20px;
+      box-shadow:inset 0 1px 0 rgba(255,255,255,.15);
+    }
+
+    .card h3{
+      font-size:24px;
+      font-weight:800;
+      margin:0 0 14px;
+      letter-spacing:-0.4px;
+      color:var(--text-pearl);
+    }
+
+    .card p{
+      color:var(--text-silver);
+      line-height:1.75;
+      font-size:15.5px;
+      margin:0;
+    }
+
+    /* Ornate privacy banner */
+    .privacy-banner{
+      border-radius:20px;
+      border:2px solid rgba(61,214,140,.35);
+      background:
+        linear-gradient(135deg, rgba(61,214,140,.08), rgba(82,200,232,.05)),
+        var(--deep-navy);
+      padding:40px;
+      display:flex;
+      align-items:center;
+      gap:32px;
+      box-shadow:
+        inset 0 1px 0 rgba(255,255,255,.1),
+        0 0 48px rgba(61,214,140,.25),
+        0 8px 32px rgba(0,0,0,.5);
+      position:relative;
+      overflow:hidden;
+    }
+
+    .privacy-banner::before{
+      content:"";
+      position:absolute;
+      inset:0;
+      background:
+        repeating-linear-gradient(45deg,
+          transparent,
+          transparent 20px,
+          rgba(61,214,140,.02) 20px,
+          rgba(61,214,140,.02) 40px
+        );
+      pointer-events:none;
+    }
+
+    .shield{
+      width:72px;
+      height:72px;
+      border-radius:16px;
+      display:grid;
+      place-items:center;
+      background:
+        radial-gradient(circle at 30% 30%, rgba(95,255,176,.25), rgba(61,214,140,.15));
+      border:2px solid rgba(61,214,140,.5);
+      flex:0 0 auto;
+      box-shadow:
+        0 0 40px rgba(61,214,140,.4),
+        inset 0 2px 4px rgba(255,255,255,.2);
+      position:relative;
+      z-index:1;
+    }
+
+    .privacy-banner h3{
+      font-size:20px;
+      font-weight:800;
+      margin:0 0 8px;
+      color:var(--text-pearl);
+    }
+
+    .privacy-banner p{
+      color:var(--text-silver);
+      line-height:1.7;
+      font-size:15px;
+      margin:0;
+    }
+
+    /* PRICING - ornate plan cards */
+    .pricing-head{
+      display:flex;
+      align-items:flex-end;
+      justify-content:space-between;
+      gap:32px;
+      flex-wrap:wrap;
+      margin-bottom:56px;
+    }
+
+    .toggle{
+      display:inline-flex;
+      align-items:center;
+      gap:14px;
+      padding:12px 20px;
+      border-radius:999px;
+      border:1px solid rgba(212,165,71,.25);
+      background:linear-gradient(135deg, rgba(244,214,136,.08), rgba(212,165,71,.04));
+      user-select:none;
+      cursor:pointer;
+      font-weight:900;
+      font-size:13px;
+      letter-spacing:1px;
+      text-transform:uppercase;
+      color:var(--text-silver);
+      transition:all .3s ease;
+      box-shadow:inset 0 1px 0 rgba(255,255,255,.1), 0 4px 16px rgba(0,0,0,.3);
+    }
+
+    .toggle:hover{
+      background:linear-gradient(135deg, rgba(244,214,136,.12), rgba(212,165,71,.06));
+      border-color:rgba(244,214,136,.4);
+      box-shadow:inset 0 1px 0 rgba(255,255,255,.15), 0 4px 20px rgba(0,0,0,.4), 0 0 32px rgba(212,165,71,.2);
+    }
+
+    .switch{
+      width:52px;
+      height:30px;
+      border-radius:999px;
+      background:rgba(0,0,0,.4);
+      border:1px solid rgba(212,165,71,.2);
+      position:relative;
+      box-shadow:inset 0 2px 8px rgba(0,0,0,.5);
+    }
+
+    .knob{
+      position:absolute;
+      top:3px;
+      left:3px;
+      width:24px;
+      height:24px;
+      border-radius:999px;
+      background:
+        radial-gradient(circle at 30% 30%, var(--gold-bright), var(--gold));
+      box-shadow:
+        0 2px 8px rgba(0,0,0,.6),
+        0 0 24px rgba(244,214,136,.5),
+        inset 0 1px 2px rgba(255,255,255,.4);
+      transition:left .25s cubic-bezier(.4,0,.2,1);
+    }
+
+    .toggle[data-on="true"] .knob{left:25px}
+
+    .pill{
+      font-family:var(--font-mono);
+      font-size:11px;
+      font-weight:900;
+      color:var(--emerald);
+      padding:7px 13px;
+      border-radius:999px;
+      background:rgba(61,214,140,.12);
+      border:1px solid rgba(61,214,140,.3);
+      letter-spacing:1px;
+      text-transform:uppercase;
+      box-shadow:inset 0 1px 0 rgba(255,255,255,.15);
+    }
+
+    .price-grid{
+      display:grid;
+      grid-template-columns:repeat(3, 1fr);
+      gap:24px;
+      margin-bottom:32px;
+    }
+
+    /* Ornate plan card */
+    .plan{
+      padding:34px;
+      border-radius:20px;
+      border:2px solid transparent;
+      background:
+        linear-gradient(var(--deep-navy), var(--deep-navy)) padding-box,
+        linear-gradient(135deg, rgba(244,214,136,.3), rgba(82,200,232,.2)) border-box;
+      box-shadow:
+        inset 0 1px 0 rgba(255,255,255,.1),
+        0 12px 40px rgba(0,0,0,.6);
+      position:relative;
+      overflow:hidden;
+      display:flex;
+      flex-direction:column;
+      transition:all .45s cubic-bezier(.4,0,.2,1);
+    }
+
+    .plan::before{
+      content:"";
+      position:absolute;
+      inset:-100%;
+      background:
+        radial-gradient(circle at 40% 40%, rgba(244,214,136,.12), transparent 60%),
+        radial-gradient(circle at 60% 60%, rgba(82,200,232,.10), transparent 60%);
+      opacity:0;
+      transition:opacity .45s ease, transform .45s ease;
+      z-index:0;
+    }
+
+    /* Rank insignia watermarks */
+    .plan::after{
+      content:"";
+      position:absolute;
+      top:50%;
+      left:50%;
+      transform:translate(-50%, -50%) rotate(-8deg);
+      width:200px;
+      height:200px;
+      background-position:center;
+      background-repeat:no-repeat;
+      background-size:contain;
+      opacity:.18;
+      pointer-events:none;
+      z-index:0;
+    }
+
+    /* Lieutenant - 2 bars */
+    .plan[data-rank="Lieutenant"]::after{
+      background-image:url("data:image/svg+xml,%3Csvg width='200' height='200' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='%23d4a547'%3E%3Crect x='40' y='70' width='120' height='20' rx='2'/%3E%3Crect x='40' y='110' width='120' height='20' rx='2'/%3E%3C/g%3E%3C/svg%3E");
+    }
+
+    /* LCDR - 2.5 bars (2 thick + 1 thin) */
+    .plan[data-rank="LCDR"]::after{
+      background-image:url("data:image/svg+xml,%3Csvg width='200' height='200' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='%23d4a547'%3E%3Crect x='40' y='60' width='120' height='20' rx='2'/%3E%3Crect x='40' y='95' width='120' height='10' rx='1'/%3E%3Crect x='40' y='120' width='120' height='20' rx='2'/%3E%3C/g%3E%3C/svg%3E");
+    }
+
+    /* Commander - 3 bars */
+    .plan[data-rank="Commander"]::after{
+      background-image:url("data:image/svg+xml,%3Csvg width='200' height='200' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='%23d4a547'%3E%3Crect x='40' y='55' width='120' height='20' rx='2'/%3E%3Crect x='40' y='90' width='120' height='20' rx='2'/%3E%3Crect x='40' y='125' width='120' height='20' rx='2'/%3E%3C/g%3E%3C/svg%3E");
+    }
+
+    .plan:hover{
+      transform:translateY(-8px);
+      box-shadow:
+        inset 0 1px 0 rgba(255,255,255,.15),
+        0 20px 60px rgba(0,0,0,.8),
+        0 0 80px rgba(212,165,71,.25);
+    }
+
+    .plan:hover::before{
+      opacity:1;
+      transform:translate(15%, 15%);
+    }
+
+    .plan.popular{
+      border:3px solid var(--gold);
+      box-shadow:
+        inset 0 1px 0 rgba(255,255,255,.2),
+        0 0 64px rgba(244,214,136,.5),
+        0 12px 48px rgba(0,0,0,.7);
+    }
+
+    .plan > *{position:relative; z-index:1}
+
+    .plan-top{
+      padding-bottom:24px;
+      border-bottom:1px solid rgba(212,165,71,.2);
+      margin-bottom:24px;
+    }
+
+    .plan h3{
+      font-size:24px;
+      font-weight:900;
+      margin:0 0 10px;
+      letter-spacing:.6px;
+      color:var(--text-pearl);
+    }
+
+    .plan-meta{
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      gap:12px;
+    }
+
+    .shipclass{
+      color:var(--text-muted);
+      font-family:var(--font-mono);
+      font-weight:800;
+      font-size:11.5px;
+      letter-spacing:1px;
+      text-transform:uppercase;
+    }
+
+    .tag{
+      font-size:11.5px;
+      font-weight:900;
+      letter-spacing:1px;
+      text-transform:uppercase;
+      color:#1a1102;
+      background:
+        linear-gradient(180deg, rgba(255,255,255,.2) 0%, transparent 50%),
+        linear-gradient(135deg, var(--gold-bright), var(--gold));
+      border:1px solid var(--gold-bright);
+      padding:8px 14px;
+      border-radius:999px;
+      box-shadow:
+        0 0 24px rgba(244,214,136,.5),
+        inset 0 1px 0 rgba(255,255,255,.4);
+      white-space:nowrap;
+      text-shadow:0 1px 2px rgba(255,255,255,.3);
+    }
+
+    .pill.plan-pill{
+      background:rgba(255,255,255,.06);
+      border-color:rgba(212,165,71,.2);
+      color:var(--text-muted);
+    }
+
+    .price{
+      font-size:48px;
+      font-weight:900;
+      letter-spacing:-2px;
+      margin:0 0 8px;
+      font-family:var(--font-display);
+      background:linear-gradient(180deg, var(--gold-bright), var(--gold));
+      -webkit-background-clip:text;
+      -webkit-text-fill-color:transparent;
+      background-clip:text;
+    }
+
+    .price small{
+      font-size:18px;
+      font-weight:700;
+      color:var(--text-muted);
+      letter-spacing:0;
+      margin-left:4px;
+      font-family:var(--font-body);
+    }
+
+    .plan > p{
+      color:var(--text-silver);
+      line-height:1.7;
+      font-size:15px;
+      margin:0 0 24px;
+    }
+
+    .list{
+      margin:24px 0 28px;
+      list-style:none;
+    }
+
+    .list li{
+      display:flex;
+      gap:14px;
+      margin:14px 0;
+      color:var(--text-silver);
+      font-size:14.5px;
+      line-height:1.65;
+    }
+
+    .check{
+      width:22px;
+      height:22px;
+      border-radius:8px;
+      background:
+        radial-gradient(circle at 30% 30%, rgba(95,255,176,.2), rgba(61,214,140,.12));
+      border:1px solid rgba(61,214,140,.35);
+      display:grid;
+      place-items:center;
+      color:var(--emerald);
+      flex:0 0 auto;
+      margin-top:2px;
+      font-size:14px;
+      font-weight:900;
+      box-shadow:inset 0 1px 0 rgba(255,255,255,.15);
+    }
+
+    .plan .cta{
+      width:100%;
+      justify-content:center;
+      margin-top:auto;
+    }
+
+    .more-plans{
+      display:grid;
+      grid-template-columns:repeat(3, 1fr);
+      gap:24px;
+      margin-bottom:32px;
+    }
+
+    .more-plan{
+      border-radius:16px;
+      border:1px solid rgba(212,165,71,.2);
+      background:rgba(255,255,255,.02);
+      backdrop-filter:blur(16px);
+      padding:32px;
+      display:flex;
+      flex-direction:column;
+      transition:all .3s ease;
+      box-shadow:inset 0 1px 0 rgba(255,255,255,.05), 0 4px 16px rgba(0,0,0,.3);
+      position:relative;
+      overflow:hidden;
+    }
+
+    /* Rank insignia watermark for more-plan */
+    .more-plan::after{
+      content:"";
+      position:absolute;
+      top:50%;
+      left:50%;
+      transform:translate(-50%, -50%) rotate(-8deg);
+      width:140px;
+      height:140px;
+      background-position:center;
+      background-repeat:no-repeat;
+      background-size:contain;
+      opacity:.15;
+      pointer-events:none;
+      z-index:0;
+    }
+
+    /* Captain - 4 bars (or eagle) */
+    .more-plan[data-rank="Captain"]::after{
+      background-image:url("data:image/svg+xml,%3Csvg width='200' height='200' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='%23d4a547'%3E%3Crect x='40' y='45' width='120' height='18' rx='2'/%3E%3Crect x='40' y='75' width='120' height='18' rx='2'/%3E%3Crect x='40' y='105' width='120' height='18' rx='2'/%3E%3Crect x='40' y='135' width='120' height='18' rx='2'/%3E%3C/g%3E%3C/svg%3E");
+    }
+
+    /* Rear Admiral - 1 star */
+    .more-plan[data-rank="Rear Admiral"]::after{
+      background-image:url("data:image/svg+xml,%3Csvg width='200' height='200' xmlns='http://www.w3.org/2000/svg'%3E%3Cpolygon points='100,40 110,80 150,85 120,110 128,150 100,130 72,150 80,110 50,85 90,80' fill='%23d4a547'/%3E%3C/svg%3E");
+    }
+
+    /* Admiralty - 4 stars */
+    .more-plan[data-rank="Admiralty"]::after{
+      background-image:url("data:image/svg+xml,%3Csvg width='200' height='200' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='%23d4a547'%3E%3Cpolygon points='60,50 64,62 77,63 67,71 70,84 60,77 50,84 53,71 43,63 56,62'/%3E%3Cpolygon points='140,50 144,62 157,63 147,71 150,84 140,77 130,84 133,71 123,63 136,62'/%3E%3Cpolygon points='60,120 64,132 77,133 67,141 70,154 60,147 50,154 53,141 43,133 56,132'/%3E%3Cpolygon points='140,120 144,132 157,133 147,141 150,154 140,147 130,154 133,141 123,133 136,132'/%3E%3C/g%3E%3C/svg%3E");
+    }
+
+    .more-plan > *{
+      position:relative;
+      z-index:1;
+    }
+
+    .more-plan:hover{
+      background:rgba(255,255,255,.04);
+      border-color:rgba(244,214,136,.35);
+      box-shadow:inset 0 1px 0 rgba(255,255,255,.08), 0 6px 24px rgba(0,0,0,.4), 0 0 32px rgba(212,165,71,.15);
+    }
+
+    .more-plan h4{
+      font-size:19px;
+      font-weight:900;
+      margin:0 0 8px;
+      letter-spacing:.4px;
+      color:var(--text-pearl);
+    }
+
+    .more-plan .shipclass{
+      margin-bottom:16px;
+    }
+
+    .more-plan p{
+      color:var(--text-silver);
+      font-size:14px;
+      line-height:1.7;
+      margin:0 0 20px;
+      flex:1;
+    }
+
+    .more-plan .btn{
+      font-size:13px;
+      padding:12px 20px;
+      justify-content:center;
+      width:100%;
+    }
+
+    /* FAQ */
+    .faq{
+      display:grid;
+      gap:16px;
+      max-width:920px;
+      margin:0 auto;
+    }
+
+    details{
+      border-radius:16px;
+      border:1px solid rgba(212,165,71,.2);
+      background:rgba(0,0,0,.25);
+      backdrop-filter:blur(16px);
+      overflow:hidden;
+      transition:all .3s ease;
+      box-shadow:inset 0 1px 0 rgba(255,255,255,.05), 0 4px 16px rgba(0,0,0,.3);
+    }
+
+    details:hover{
+      background:rgba(0,0,0,.35);
+      border-color:rgba(244,214,136,.3);
+      box-shadow:inset 0 1px 0 rgba(255,255,255,.08), 0 6px 20px rgba(0,0,0,.4);
+    }
+
+    details[open]{
+      background:rgba(0,0,0,.4);
+      border-color:rgba(244,214,136,.35);
+      box-shadow:inset 0 1px 0 rgba(255,255,255,.1), 0 8px 24px rgba(0,0,0,.5);
+    }
+
+    summary{
+      cursor:pointer;
+      list-style:none;
+      padding:26px 28px;
+      font-weight:900;
+      font-size:17px;
+      letter-spacing:-0.3px;
+      display:flex;
+      justify-content:space-between;
+      align-items:center;
+      gap:20px;
+      user-select:none;
+      color:var(--text-pearl);
+    }
+
+    summary::-webkit-details-marker{display:none}
+
+    details p{
+      padding:0 28px 26px;
+      color:var(--text-silver);
+      line-height:1.75;
+      font-size:15px;
+      margin:0;
+    }
+
+    .caret{
+      width:36px;
+      height:36px;
+      display:grid;
+      place-items:center;
+      border-radius:10px;
+      border:1px solid rgba(212,165,71,.2);
+      background:rgba(255,255,255,.04);
+      color:var(--text-muted);
+      font-weight:900;
+      font-size:20px;
+      flex:0 0 auto;
+      transition:all .3s ease;
+      box-shadow:inset 0 1px 0 rgba(255,255,255,.05);
+    }
+
+    details[open] .caret{
+      background:rgba(255,255,255,.08);
+      transform:rotate(180deg);
+      box-shadow:inset 0 1px 0 rgba(255,255,255,.1);
+    }
+
+    /* GET STARTED - ornate hero CTA */
+    .get-started{
+      border-radius:24px;
+      border:2px solid transparent;
+      background:
+        linear-gradient(var(--deep-navy), var(--deep-navy)) padding-box,
+        linear-gradient(135deg, rgba(244,214,136,.35), rgba(82,200,232,.25)) border-box;
+      box-shadow:
+        inset 0 1px 0 rgba(255,255,255,.15),
+        0 16px 56px rgba(0,0,0,.7),
+        0 0 80px rgba(212,165,71,.3);
+      padding:88px 56px;
+      text-align:center;
+      position:relative;
+      overflow:hidden;
+    }
+
+    .get-started::before{
+      content:"";
+      position:absolute;
+      inset:0;
+      background:
+        var(--compass-pattern),
+        radial-gradient(1200px 800px at 50% 50%, rgba(244,214,136,.15), transparent 60%),
+        radial-gradient(1000px 700px at 50% 50%, rgba(82,200,232,.12), transparent 65%);
+      opacity:.6;
+      animation:compassRotate 120s linear infinite reverse;
+    }
+
+    .get-started::after{
+      content:"";
+      position:absolute;
+      inset:0;
+      background-size:80px 80px;
+      background-image:
+        linear-gradient(to right, rgba(212,165,71,.06) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(212,165,71,.06) 1px, transparent 1px);
+      mask-image:radial-gradient(900px 600px at 50% 50%, black 25%, transparent 70%);
+      opacity:.5;
+    }
+
+    .get-started > *{position:relative; z-index:1}
+
+    .get-started h2{margin-bottom:16px}
+
+    .get-started .sub{margin-bottom:48px}
+
+    .gs-steps{
+      display:flex;
+      gap:32px;
+      justify-content:center;
+      margin-bottom:48px;
+      flex-wrap:wrap;
+    }
+
+    .gs-step{
+      display:flex;
+      align-items:center;
+      gap:18px;
+      padding:20px 32px;
+      border-radius:16px;
+      border:1px solid rgba(212,165,71,.25);
+      background:
+        linear-gradient(135deg, rgba(244,214,136,.08), rgba(212,165,71,.04));
+      backdrop-filter:blur(20px);
+      min-width:260px;
+      transition:all .3s ease;
+      box-shadow:inset 0 1px 0 rgba(255,255,255,.1), 0 4px 16px rgba(0,0,0,.4);
+    }
+
+    .gs-step:hover{
+      transform:translateY(-3px);
+      background:linear-gradient(135deg, rgba(244,214,136,.12), rgba(212,165,71,.06));
+      border-color:rgba(244,214,136,.4);
+      box-shadow:inset 0 1px 0 rgba(255,255,255,.15), 0 8px 24px rgba(0,0,0,.5), 0 0 32px rgba(212,165,71,.2);
+    }
+
+    .gs-num{
+      width:48px;
+      height:48px;
+      border-radius:50%;
+      display:grid;
+      place-items:center;
+      background:
+        radial-gradient(circle at 30% 30%, var(--gold-bright), var(--gold));
+      border:2px solid var(--gold-bright);
+      box-shadow:
+        0 0 24px rgba(244,214,136,.5),
+        inset 0 1px 2px rgba(255,255,255,.4);
+      font-weight:900;
+      font-size:20px;
+      color:#1a1102;
+      flex:0 0 auto;
+      text-shadow:0 1px 2px rgba(255,255,255,.3);
+    }
+
+    .gs-step span{
+      font-weight:800;
+      font-size:15.5px;
+      letter-spacing:-0.3px;
+      color:var(--text-pearl);
+    }
+
+    .gs-ctas{
+      display:flex;
+      gap:16px;
+      justify-content:center;
+      flex-wrap:wrap;
+    }
+
+    /* FOOTER */
+    footer{
+      padding:56px 0 88px;
+      border-top:2px solid transparent;
+      border-image:linear-gradient(90deg,
+        transparent,
+        var(--gold-dark) 20%,
+        var(--gold-bright) 50%,
+        var(--gold-dark) 80%,
+        transparent
+      ) 1;
+      position:relative;
+    }
+
+    footer::before{
+      content:"";
+      position:absolute;
+      top:-2px;
+      left:0;
+      right:0;
+      height:2px;
+      background:var(--rope-border);
+      background-size:40px 40px;
+      opacity:.6;
+    }
+
+    .foot{
+      display:flex;
+      justify-content:space-between;
+      align-items:flex-start;
+      gap:40px;
+      flex-wrap:wrap;
+    }
+
+    .foot-brand{
+      max-width:52ch;
+    }
+
+    .foot-brand h3{
+      font-size:19px;
+      font-weight:900;
+      margin:0 0 12px;
+      letter-spacing:.5px;
+      color:var(--text-pearl);
+    }
+
+    .foot-brand small{
+      display:block;
+      color:var(--text-muted);
+      line-height:1.7;
+      font-size:14px;
+    }
+
+    .foot-links{
+      display:flex;
+      gap:28px;
+      flex-wrap:wrap;
+      align-items:center;
+    }
+
+    .foot-links a{
+      color:var(--text-silver);
+      font-weight:800;
+      font-size:14px;
+      letter-spacing:.6px;
+      text-transform:uppercase;
+      transition:all .25s ease;
+    }
+
+    .foot-links a:hover{
+      color:var(--gold-bright);
+      opacity:1;
+      text-shadow:0 0 16px rgba(244,214,136,.5);
+    }
+
+    /* RESPONSIVE */
+    @media (max-width: 1024px){
+      .grid4{grid-template-columns:1fr}
+      .price-grid{grid-template-columns:1fr}
+      .more-plans{grid-template-columns:1fr}
+      .timeline{padding-left:0; margin-left:100px}
+    }
+
+    @media (max-width: 768px){
+      .navlinks{display:none}
+      .wrap{padding:0 24px}
+      .hero{padding:160px 0 100px}
+      h1{font-size:clamp(40px, 9vw, 64px)}
+      .lead{font-size:18px}
+      .btn{padding:13px 22px; font-size:13px}
+      .timeline{margin-left:80px}
+      .tl-num{width:56px; height:56px; font-size:20px; left:-80px}
+      .card{padding:32px}
+      .privacy-banner{padding:32px; flex-direction:column; text-align:center}
+      .plan{padding:36px}
+      .price{font-size:42px}
+      .get-started{padding:64px 40px}
+      .gs-steps{flex-direction:column; align-items:stretch}
+      .gs-step{min-width:auto}
+      .pricing-head{flex-direction:column; align-items:flex-start}
+    }
+
+    @media (max-width: 480px){
+      .hero{padding:140px 0 80px}
+      h1{font-size:36px}
+      .lead{font-size:17px}
+      .timeline{margin-left:0; padding-left:0}
+      .timeline::before{display:none}
+      .tl-num{position:static; margin-bottom:16px}
+      .tl-step{padding-bottom:48px}
+      .logo{width:140px; height:140px; margin:-25px 0 -50px 0}
+    }
+  </style>
+</head>
+
+<body class="theme-ocean">
+  <!-- NAV -->
+  <header class="nav">
+    <div class="wrap nav-inner">
+      <a class="brand" href="#top" aria-label="FleetAdmiral Home">
+        <img src="media/logo.png" alt="Fleet Command" class="logo" />
+        <b>Fleet Admiral</b>
+      </a>
+
+      <nav class="navlinks" aria-label="Primary navigation">
+        <a href="#how">How it works</a>
+        <a href="#capabilities">Capabilities</a>
+        <a href="#pricing">Plans</a>
+        <a href="#faq">FAQ</a>
+      </nav>
+
+      <div class="nav-right">
+        <div class="theme-toggle" id="themeToggle" title="Toggle Ocean / Void theme">
+          <span class="theme-dot" aria-hidden="true"></span>
+          <small id="themeLabel">Ocean</small>
+        </div>
+        <a class="btn primary" href="#pricing">Join the Founding Fleet</a>
+      </div>
+    </div>
+  </header>
+
+  <!-- HERO -->
+  <main id="top" class="hero">
+    <div class="hero-bg"></div>
+    <div class="hero-grid"></div>
+
+    <div class="wrap">
+      <div class="hero-inner">
+        <div class="kicker">
+          <span class="kicker-dot"></span>
+          <span>We never see your code</span>
+        </div>
+
+        <h1>Command your AI engineering fleet.</h1>
+
+        <p class="lead">
+          A control plane for autonomous pull requests. Install the GitHub App,
+          connect your Harbor, define Rules of Engagement, and let your crew
+          turn issues into tested, evidence-backed PRs.
+        </p>
+
+        <div class="hero-ctas">
+          <a class="btn primary" href="#pricing">Join the Founding Fleet</a>
+          <a class="btn" href="#pricing">See the Plans</a>
+        </div>
+
+        <div class="hero-note">
+          Control plane in the cloud. Execution on your machines.
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <!-- HOW IT WORKS -->
+  <section id="how">
+    <div class="wrap">
+      <div class="section-head">
+        <h2>How it works</h2>
+        <p class="sub">GitHub triggers the signal. Your Harbor executes the mission. The Bridge keeps you in command.</p>
+      </div>
+
+      <div class="timeline">
+        <div class="tl-step">
+          <div class="tl-num"></div>
+          <h3>Install FleetAdmiral on your repo</h3>
+          <p>FleetAdmiral registers as a GitHub App to receive webhook signals for issues, labels, and commands.</p>
+        </div>
+        <div class="tl-step">
+          <div class="tl-num"></div>
+          <h3>Connect your Harbor machines</h3>
+          <p>Your local daemon maintains an outbound secure connection. No inbound ports, no code upload. Your repo stays on your machines.</p>
+        </div>
+        <div class="tl-step">
+          <div class="tl-num"></div>
+          <h3>Define Rules of Engagement</h3>
+          <p>Set autonomy levels, protected paths, CI gates, diff limits, risk requirements, and merge clearance in a simple YAML config.</p>
+        </div>
+        <div class="tl-step">
+          <div class="tl-num"></div>
+          <h3>Crew executes and reports back</h3>
+          <p>Enlisted agents claim work, produce PRs with After Action Reports, and await clearance to merge when required by your ROE.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CAPABILITIES -->
+  <section id="capabilities">
+    <div class="wrap">
+      <div class="section-head">
+        <h2>Capabilities</h2>
+        <p class="sub">Governed autonomy: queue semantics, policy gates, evidence, and fleet control.</p>
+      </div>
+
+      <div class="grid4">
+        <div class="card">
+          <div class="card-label">The Bridge</div>
+          <h3>Fleet command dashboard</h3>
+          <p>Ships, missions, crew, signals. See what's running, stuck, failing checks, or ready for clearance across all your projects.</p>
+        </div>
+        <div class="card">
+          <div class="card-label">Battle Station</div>
+          <h3>Engagements and After Action Reports</h3>
+          <p>Every run becomes an AAR: diffs, tests, CI verdict, policy decision, and a clean audit trail. ROE-compliant or blocked, with reasons.</p>
+        </div>
+        <div class="card">
+          <div class="card-label">Harbor Fleet</div>
+          <h3>Multi-machine orchestration</h3>
+          <p>Attach multiple machines. Route ships to pools. Designate a hardened "merge box" for production merges. Work stealing keeps the fleet busy.</p>
+        </div>
+        <div class="card">
+          <div class="card-label">Rules of Engagement</div>
+          <h3>Autonomy with guardrails</h3>
+          <p>Protected waters, blast-radius limits, migration locks, dependency policy, and risk-based approvals. From suggest-only to gated auto-merge.</p>
+        </div>
+      </div>
+
+      <div class="privacy-banner">
+        <div class="shield">
+          <svg width="28" height="28" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <path d="M12 2l7 4v6c0 5-3 9-7 10C8 21 5 17 5 12V6l7-4z" stroke="rgba(61,214,140,.95)" stroke-width="2" stroke-linejoin="round"/>
+            <path d="M9 12l2 2 4-4" stroke="rgba(61,214,140,.95)" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </div>
+        <div>
+          <h3>Privacy first: we never see your code</h3>
+          <p>Control plane in the cloud, execution on your machines. Policies can be repo-local or encrypted sync. Webhook metadata only.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PRICING -->
+  <section id="pricing">
+    <div class="wrap">
+      <div class="pricing-head">
+        <div class="section-head" style="margin-bottom:0; text-align:left">
+          <h2>Ranks & Plans</h2>
+          <p class="sub" style="margin:0">Your rank determines command authority: ships, crew, staff officers, and autonomy level.</p>
+        </div>
+        <div class="toggle" id="billingToggle" data-on="false" aria-label="Toggle yearly billing">
+          Monthly
+          <span class="switch"><span class="knob"></span></span>
+          Yearly <span class="pill">save 20%</span>
+        </div>
+      </div>
+
+      <div class="price-grid">
+        <!-- LT -->
+        <div class="plan" data-rank="Lieutenant">
+          <div class="plan-top">
+            <h3>Lieutenant</h3>
+            <div class="plan-meta">
+              <div class="shipclass">Ship Class: Corvette</div>
+              <div class="pill plan-pill">Solo command</div>
+            </div>
+          </div>
+          <div class="price" data-month="5.99" data-year="4.79">$5.99<small>/mo</small></div>
+          <p>You're a Lieutenant with a small ship and two junior coders. You approve every PR and set ROE yourself.</p>
+          <ul class="list">
+            <li><span class="check">✓</span> <b>1 ship</b> (1 repo/project)</li>
+            <li><span class="check">✓</span> <b>2 enlisted crew</b> (CM3, TT)</li>
+            <li><span class="check">✓</span> Harbor: 1 machine</li>
+            <li><span class="check">✓</span> PR creation + AAR evidence</li>
+            <li><span class="check">✓</span> ROE basics (paths, checks)</li>
+          </ul>
+          <button class="btn cta primary" onclick="alert('Coming soon — join the Founding Fleet waitlist.')">Commission</button>
+        </div>
+
+        <!-- LCDR -->
+        <div class="plan popular" data-rank="LCDR">
+          <div class="plan-top">
+            <h3>Lieutenant Commander</h3>
+            <div class="plan-meta">
+              <div class="shipclass">Ship Class: Frigate</div>
+              <div class="tag">Most Popular</div>
+            </div>
+          </div>
+          <div class="price" data-month="11.99" data-year="9.59">$11.99<small>/mo</small></div>
+          <p>You're a Lieutenant Commander leading a task group. Competent enlisted crew, but you're still hands-on.</p>
+          <ul class="list">
+            <li><span class="check">✓</span> <b>3 ships</b> (3 repos/projects)</li>
+            <li><span class="check">✓</span> <b>3 enlisted/ship</b> (CM3, TT, SN)</li>
+            <li><span class="check">✓</span> Harbor: 2 machines</li>
+            <li><span class="check">✓</span> Battle Station engagement cards</li>
+            <li><span class="check">✓</span> ROE advanced (diff limits, risk labels)</li>
+          </ul>
+          <button class="btn cta primary" onclick="alert('Coming soon — join the Founding Fleet waitlist.')">Commission</button>
+        </div>
+
+        <!-- CDR -->
+        <div class="plan" data-rank="Commander">
+          <div class="plan-top">
+            <h3>Commander</h3>
+            <div class="plan-meta">
+              <div class="shipclass">Ship Class: Destroyer</div>
+              <div class="pill plan-pill">High tempo</div>
+            </div>
+          </div>
+          <div class="price" data-month="24.99" data-year="19.99">$24.99<small>/mo</small></div>
+          <p>You're a Commander running a squadron. Senior enlisted (Reviewer Chief) help enforce standards.</p>
+          <ul class="list">
+            <li><span class="check">✓</span> <b>6 ships</b> (6 repos/projects)</li>
+            <li><span class="check">✓</span> <b>5 enlisted/ship</b> (+ Reviewer Chief)</li>
+            <li><span class="check">✓</span> Harbor: 5 machines</li>
+            <li><span class="check">✓</span> Notifications (needs input / PR ready)</li>
+            <li><span class="check">✓</span> Gated auto-merge for safe-class</li>
+          </ul>
+          <button class="btn cta primary" onclick="alert('Coming soon — join the Founding Fleet waitlist.')">Commission</button>
+        </div>
+      </div>
+
+      <!-- Need more? -->
+      <div class="more-plans">
+        <div class="more-plan" data-rank="Captain">
+          <h4>Captain</h4>
+          <div class="shipclass">Cruiser · $44.99/mo</div>
+          <p>Strike group command. 10 ships, 6 enlisted/ship, 1 OIC/ship (Ensign). Each ship's OIC manages day-to-day operations.</p>
+          <button class="btn" onclick="alert('Contact us for Captain and above.')">Talk to us</button>
+        </div>
+        <div class="more-plan" data-rank="Rear Admiral">
+          <h4>Rear Admiral</h4>
+          <div class="shipclass">Carrier · $89.99/mo</div>
+          <p>Fleet command. 20 ships, 8 enlisted/ship, 1 OIC/ship + 1 XO (Lieutenant). Your Executive Officer handles fleet-wide operations; ship OICs manage their crews.</p>
+          <button class="btn" onclick="alert('Contact us for Rear Admiral and above.')">Contact Sales</button>
+        </div>
+        <div class="more-plan" data-rank="Admiralty">
+          <h4>Admiralty</h4>
+          <div class="shipclass">Enterprise · Custom</div>
+          <p>Unlimited ships, full org chart, custom staff. SSO/SAML, self-hosted control plane, compliance, Open Seas cloud execution.</p>
+          <button class="btn" onclick="alert('Contact us for Enterprise.')">Request a Demo</button>
+        </div>
+      </div>
+
+      <p class="sub">
+        <b>Ship = repo/project.</b> Crew are enlisted rates (workers) and officers (coordinators). Higher tiers unlock OICs and an XO. Model tiers map to rates/ranks.
+      </p>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section id="faq">
+    <div class="wrap">
+      <div class="section-head">
+        <h2>FAQ</h2>
+        <p class="sub">Short answers, no hand-waving.</p>
+      </div>
+
+      <div class="faq">
+        <details>
+          <summary>
+            Do you run my code in your cloud?
+            <span class="caret">+</span>
+          </summary>
+          <p>
+            Not in Harbor mode. Your repo is cloned and executed on your machines.
+            FleetAdmiral's cloud control plane handles webhooks, orchestration signals, and optional encrypted policy sync.
+            Open Seas cloud execution is a future add-on.
+          </p>
+        </details>
+
+        <details>
+          <summary>
+            What triggers missions?
+            <span class="caret">+</span>
+          </summary>
+          <p>
+            GitHub webhooks: issues opened, edited, or labeled, and issue comment commands (ChatOps).
+            Harbor can also poll as a fallback, but webhooks are preferred for speed.
+          </p>
+        </details>
+
+        <details>
+          <summary>
+            How do you prevent chaos when multiple agents run?
+            <span class="caret">+</span>
+          </summary>
+          <p>
+            Leases and heartbeats prevent double-claims. ROE prevents sensitive changes.
+            Engagements produce evidence packs and policy verdicts, and risky work requires reviewer or human clearance.
+          </p>
+        </details>
+
+        <details>
+          <summary>
+            Can I restrict what agents touch?
+            <span class="caret">+</span>
+          </summary>
+          <p>
+            Yes. ROE supports deny/allow paths, blast-radius limits, migration locks, dependency policy, and required checks.
+            If it's protected waters, the fleet stops and asks for clearance.
+          </p>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <!-- GET STARTED -->
+  <section id="get-started">
+    <div class="wrap">
+      <div class="get-started">
+        <h2>Get Started</h2>
+        <p class="sub">Two steps. No inbound ports. No code upload.</p>
+
+        <div class="gs-steps">
+          <div class="gs-step">
+            <div class="gs-num">1</div>
+            <span>Install the GitHub App</span>
+          </div>
+          <div class="gs-step">
+            <div class="gs-num">2</div>
+            <span>Connect your Harbor</span>
+          </div>
+        </div>
+
+        <div class="gs-ctas">
+          <button class="btn primary" onclick="alert('GitHub App install coming soon.')">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <path d="M12 2C6.477 2 2 6.477 2 12c0 4.42 2.865 8.166 6.839 9.489.5.092.682-.217.682-.482 0-.237-.009-.866-.013-1.7-2.782.604-3.369-1.34-3.369-1.34-.454-1.156-1.11-1.464-1.11-1.464-.908-.62.069-.608.069-.608 1.003.07 1.531 1.03 1.531 1.03.892 1.529 2.341 1.087 2.91.831.092-.646.35-1.086.636-1.336-2.22-.253-4.555-1.11-4.555-4.943 0-1.091.39-1.984 1.029-2.683-.103-.253-.446-1.27.098-2.647 0 0 .84-.269 2.75 1.025A9.578 9.578 0 0112 6.836a9.59 9.59 0 012.504.337c1.909-1.294 2.747-1.025 2.747-1.025.546 1.377.203 2.394.1 2.647.64.699 1.028 1.592 1.028 2.683 0 3.842-2.339 4.687-4.566 4.935.359.309.678.919.678 1.852 0 1.336-.012 2.415-.012 2.743 0 .267.18.578.688.48C19.138 20.161 22 16.416 22 12c0-5.523-4.477-10-10-10z" fill="currentColor"/>
+            </svg>
+            Install GitHub App
+          </button>
+          <a class="btn" href="#how">Learn more</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="wrap foot">
+      <div class="foot-brand">
+        <h3>FleetAdmiral</h3>
+        <small>
+          Control plane in the cloud. Execution in your Harbor. We never see your code.
+          <br/><br/>&copy; <span id="year"></span> FleetAdmiral. All rights reserved.
+        </small>
+      </div>
+
+      <div class="foot-links">
+        <a href="#pricing">Plans</a>
+        <a href="#get-started">Get Started</a>
+        <a href="#faq">FAQ</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    const themeToggle = document.getElementById('themeToggle');
+    const themeLabel = document.getElementById('themeLabel');
+    const logoImg = document.querySelector('.logo');
+
+    function setTheme(mode){
+      const isVoid = mode === 'void';
+      document.body.classList.toggle('theme-void', isVoid);
+      document.body.classList.toggle('theme-ocean', !isVoid);
+      themeLabel.textContent = isVoid ? 'Void' : 'Ocean';
+      localStorage.setItem('fa_theme', mode);
+
+      // Swap logo based on theme
+      if (logoImg) {
+        logoImg.src = isVoid ? 'media/space logo.png' : 'media/logo.png';
+      }
+    }
+
+    themeToggle.addEventListener('click', function(){
+      var isVoid = document.body.classList.contains('theme-void');
+      setTheme(isVoid ? 'ocean' : 'void');
+    });
+
+    var billingToggle = document.getElementById('billingToggle');
+    var priceEls = Array.from(document.querySelectorAll('.price[data-month]'));
+
+    function setBilling(isYearly){
+      billingToggle.dataset.on = isYearly ? 'true' : 'false';
+      priceEls.forEach(function(el){
+        var monthly = el.getAttribute('data-month');
+        var yearly = el.getAttribute('data-year');
+        var val = isYearly ? yearly : monthly;
+        el.innerHTML = '$' + val + '<small>/' + (isYearly ? 'mo (billed yearly)' : 'mo') + '</small>';
+      });
+      localStorage.setItem('fa_billing', isYearly ? 'year' : 'month');
+    }
+
+    billingToggle.addEventListener('click', function(){
+      var on = billingToggle.dataset.on === 'true';
+      setBilling(!on);
+    });
+
+    (function init(){
+      document.getElementById('year').textContent = new Date().getFullYear();
+
+      var savedTheme = localStorage.getItem('fa_theme') || 'ocean';
+      setTheme(savedTheme);
+
+      var savedBilling = localStorage.getItem('fa_billing') || 'month';
+      setBilling(savedBilling === 'year');
+    })();
+
+    document.querySelectorAll('details').forEach(function(d){
+      d.addEventListener('toggle', function(){
+        var caret = d.querySelector('.caret');
+        if (caret) caret.textContent = d.open ? '−' : '+';
+      });
+    });
+
+    // Simple scroll-triggered logo shrinking - pure CSS handles the smoothness
+    let scrolled = false;
+    const SCROLL_THRESHOLD = 100;
+
+    function handleScroll(){
+      const shouldBeScrolled = window.scrollY > SCROLL_THRESHOLD;
+
+      // Only update if state changed (avoid unnecessary DOM updates)
+      if (shouldBeScrolled !== scrolled) {
+        scrolled = shouldBeScrolled;
+        document.body.classList.toggle('scrolled', scrolled);
+      }
+    }
+
+    // Use passive scroll listener for better performance
+    window.addEventListener('scroll', handleScroll, {passive: true});
+
+    // Check initial scroll position on load
+    handleScroll();
+  </script>
+</body>
+</html>
