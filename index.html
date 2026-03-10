@@ -3,6 +3,9 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <meta name="theme-color" content="#0a0f1a" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <meta name="description" content="FleetAdmiral — Command your AI engineering fleet. Governed autonomy for GitHub issues, PRs, and safe merges. Your code stays in your harbor." />
 
   <!-- Open Graph -->
@@ -2024,6 +2027,10 @@
       if (logoImg) {
         logoImg.src = isVoid ? 'media/space logo.png' : 'media/logo.png';
       }
+
+      // Update Safari chrome color
+      var themeMeta = document.querySelector('meta[name="theme-color"]');
+      if (themeMeta) themeMeta.content = isVoid ? '#000000' : '#0a0f1a';
     }
 
     themeToggle.addEventListener('click', function(){
